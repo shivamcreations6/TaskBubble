@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floating Task Bubble</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app" class="collapsed">
+        <!-- Floating Chat-head Bubble -->
+        <div id="bubble" class="bubble">
+            <svg class="bubble-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+        </div>
+
+        <!-- Glassmorphism Task Panel -->
+        <div id="panel" class="panel hidden">
+            <div class="header">
+                <div class="header-title">My Tasks</div>
+                <div class="header-actions">
+                    <button id="theme-btn" class="action-btn" title="Toggle Theme (Light/Dark)">☼</button>
+                    <button id="close-btn" class="action-btn" title="Hide Bubble">&minus;</button>
+                    <button id="quit-btn" class="action-btn" title="Quit Application" style="color: rgba(255,100,100,0.8);">&times;</button>
+                </div>
+            </div>
+            
+            <div class="date-selector">
+                <button id="prev-date-btn" class="date-btn">&lsaquo;</button>
+                <div id="current-date-display">Today</div>
+                <button id="next-date-btn" class="date-btn">&rsaquo;</button>
+            </div>
+
+            <!-- Priority and Timing options -->
+            <div class="input-controls">
+                <input type="time" id="task-time" title="Set Time (Optional)" class="time-picker">
+                <select id="task-priority" class="priority-picker">
+                    <option value="none">Normal</option>
+                    <option value="high">High !</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="task-input" placeholder="What needs to be done?">
+                <button id="add-task-btn" title="Add Task">+</button>
+            </div>
+
+            <div class="task-list" id="task-list">
+                <!-- Task items injected here -->
+            </div>
+            
+            <div class="legend">
+                <span class="legend-item"><span class="legend-dot" style="background:var(--red);"></span>Pending</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--yellow);"></span>In Progress</span>
+                <span class="legend-item"><span class="legend-dot" style="background:var(--green);"></span>Completed</span>
+            </div>
+        </div>
+    </div>
+    
+    <script src="renderer.js"></script>
+</body>
+</html>

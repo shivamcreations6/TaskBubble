@@ -1,0 +1,22 @@
+{
+  "name": "floating-task-bubble",
+  "version": "1.0.0",
+  "description": "A floating task management bubble using glassmorphism UI.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "npx electron-packager . TaskBubble --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "keywords": [
+    "electron",
+    "task",
+    "bubble"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  }
+}
